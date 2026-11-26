@@ -1,0 +1,123 @@
+{
+  "version": "1.0",
+  "appId": "00000000-0000-0000-0000-000000000001",
+  "appDisplayName": "Trésorerie",
+  "region": "prod",
+  "environmentId": "Default-00000000-0000-0000-0000-000000000002",
+  "description": " ",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {
+    "00000000-0000-0000-0000-000000000003": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_office365users",
+      "displayName": "Office 365 Users",
+      "dataSources": [
+        "office365users"
+      ],
+      "dataSets": {}
+    },
+    "00000000-0000-0000-0000-000000000004": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "dataSources": [
+        "tresorerie_historique",
+        "tresorerie_mouvements",
+        "tresorerie_soumissions_agences",
+        "tresorerie_utilisateurs",
+        "tresorerie_agences",
+        "tresorerie_emprunt_beac_aim",
+        "tresorerie_emprunts_autres_institutions",
+        "tresorerie_portefeuille_titres_clients",
+        "tresorerie_portefeuille_titres_propre",
+        "tresorerie_reserves_obligatoires_annees",
+        "tresorerie_reserves_obligatoires_periodes",
+        "tresorerie_operations_interbancaires",
+        "tresorerie_annual_forecast_import",
+        "tresorerie_obligations",
+        "tresorerie_documents_controle",
+        "tresorerie_operations_titres",
+        "tresorerie_privileges",
+        "tresorerie_encaisse",
+        "tresorerie_encaisse_limites",
+        "tresorerie_parametres",
+        "tresorerie_suivi_agences",
+        "tresorerie_connexions"
+      ],
+      "dataSets": {
+        "https://demobank.sharepoint.com/sites/Tresorie": {
+          "dataSources": {
+            "tresorerie_historique": {
+              "tableName": "00000000-0000-0000-0000-000000000005"
+            },
+            "tresorerie_mouvements": {
+              "tableName": "00000000-0000-0000-0000-000000000006"
+            },
+            "tresorerie_soumissions_agences": {
+              "tableName": "00000000-0000-0000-0000-000000000007"
+            },
+            "tresorerie_utilisateurs": {
+              "tableName": "00000000-0000-0000-0000-000000000008"
+            },
+            "tresorerie_agences": {
+              "tableName": "00000000-0000-0000-0000-000000000009"
+            },
+            "tresorerie_emprunt_beac_aim": {
+              "tableName": "00000000-0000-0000-0000-000000000010"
+            },
+            "tresorerie_emprunts_autres_institutions": {
+              "tableName": "00000000-0000-0000-0000-000000000011"
+            },
+            "tresorerie_portefeuille_titres_clients": {
+              "tableName": "00000000-0000-0000-0000-000000000012"
+            },
+            "tresorerie_portefeuille_titres_propre": {
+              "tableName": "00000000-0000-0000-0000-000000000013"
+            },
+            "tresorerie_reserves_obligatoires_annees": {
+              "tableName": "00000000-0000-0000-0000-000000000014"
+            },
+            "tresorerie_reserves_obligatoires_periodes": {
+              "tableName": "00000000-0000-0000-0000-000000000015"
+            },
+            "tresorerie_operations_interbancaires": {
+              "tableName": "00000000-0000-0000-0000-000000000016"
+            },
+            "tresorerie_annual_forecast_import": {
+              "tableName": "00000000-0000-0000-0000-000000000017"
+            },
+            "tresorerie_obligations": {
+              "tableName": "Tresorerie_Obligations"
+            },
+            "tresorerie_documents_controle": {
+              "tableName": "Tresorerie_Documents_Controle"
+            },
+            "tresorerie_operations_titres": {
+              "tableName": "00000000-0000-0000-0000-000000000018"
+            },
+            "tresorerie_privileges": {
+              "tableName": "Tresorerie_Privileges"
+            },
+            "tresorerie_encaisse": {
+              "tableName": "00000000-0000-0000-0000-000000000019"
+            },
+            "tresorerie_encaisse_limites": {
+              "tableName": "00000000-0000-0000-0000-000000000020"
+            },
+            "tresorerie_parametres": {
+              "tableName": "00000000-0000-0000-0000-000000000021"
+            },
+            "tresorerie_suivi_agences": {
+              "tableName": "00000000-0000-0000-0000-000000000022"
+            },
+            "tresorerie_connexions": {
+              "tableName": "Tresorerie_Connexions"
+            }
+          }
+        }
+      }
+    }
+  },
+  "databaseReferences": {}
+}

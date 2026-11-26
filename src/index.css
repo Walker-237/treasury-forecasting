@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@theme {
+  /* Charte Demo Bank — palette stricte : rouge, blanc, anthracite,
+     gris. Seule exception : le vert du point « en ligne » (--color-status-online).
+     Le rouge est une couleur d'action, pas un fond : il ne doit pas couvrir
+     plus de 10 à 15 % d'un écran hors moments de marque. */
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Couleurs de marque */
+  --color-brand-red: #dd3333;
+  --color-brand-red-dark: #a62626;
+  --color-brand-black: #2d2926;
+  --color-brand-grey: #9a9a9a;
+
+  /* Anciennement le vert DFT des bandes d'en-tête/sous-total du plan de
+     trésorerie — repris en anthracite pour rester dans la palette bancaire. */
+  --color-brand-green: var(--color-brand-black);
+  --color-brand-green-dark: #201d1b;
+
+  /* Neutres d'interface */
+  --color-ink: #2d2926;
+  --color-paper: #ffffff;
+  --color-paper-warm: #fafaf8;
+  --color-line: #e6e6e6;
+
+  /* États — le point « en ligne » est vert (statut disponible), distingué
+     du gris « verrouillé ». */
+  --color-status-online: #2e9e4f;
+  --color-status-locked: #9a9a9a;
+
+  --color-flow-cell: #ffffff;
+  --color-summary-cell: #f2f2f2;
+
+  --color-positive: var(--color-brand-black);
+  --color-negative: var(--color-brand-red);
+}
+
+
+body {
+  margin: 0;
+  background-color: #fafaf8;
+  color-scheme: light;
+}
+
+/* Small, systemic interaction animations — applied globally so every button
+   press and table row hover feels the same across the app, without having
+   to touch every page individually. */
+button:not(:disabled) {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 100ms ease;
+}
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+tbody tr {
+  transition: background-color 150ms ease;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* SidePanel.tsx — slides in from the right edge, used for forms/detail views that read better as a panel than a centered dialog (e.g. Portefeuille titres). */
+@keyframes panel-in-from-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Page-switch entrance (see App.tsx's page container, keyed by activePageId). */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Arriving on the platform — the shell mounts once per session (App.tsx
+   returns a fresh tree the moment `session` goes from falsy to a real
+   session), so these play exactly once, right after login, never on a
+   plain page switch (that's `page-in`, above). */
+@keyframes shell-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shell-in-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shell-in-from-top {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shell-in-from-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gentle "live" indicator pulse — used only on StatusPill's "En ligne" dot,
+   deliberately slower/softer than Tailwind's built-in animate-pulse so a
+   persistent badge doesn't nag the eye. */
+@keyframes dot-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Toast notifications (see components/ToastContainer.tsx). */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    max-height: 120px;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+    max-height: 0;
+  }
+}
+
+@keyframes toast-progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+@keyframes flash-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Filet patrimonial : la frise de motifs (masques, lances croisées, losanges)
+   employée en règle décorative d'en-tête et de pied, comme sur le papier à
+   en-tête. Toujours en niveaux de gris et discrète — cf. §5. */
+.heritage-rule {
+  background-image: url("./assets/brand/frise-horizontale.svg");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  opacity: 0.75;
+}
+
+.heritage-rule-vertical {
+  background-image: url("./assets/brand/frise-verticale.svg");
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Single-item printing (see components/treasury/usePrint.ts): the printable
+   content lives off-screen at all times (never display:none, so it stays in
+   the layout tree) and only becomes visible — replacing the whole page —
+   once a print actually starts. */
+.print-area {
+  position: fixed;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0;
+    padding: 24px;
+  }
+
+  /* Rapport général — pagination propre sur un document multi-sections
+     (synthèse + une annexe par module) : chaque section démarre sur une
+     page fraîche, et ni une carte de synthèse ni une ligne de tableau ne
+     sont coupées en deux entre deux pages. */
+  .rapport-general-document .report-annex-title,
+  .rapport-general-document .report-annex-title ~ .report-section,
+  .suivi-decision-document .report-annex-title,
+  .suivi-decision-document .report-annex-title ~ .report-section {
+    break-before: page;
+  }
+  .rapport-general-document .report-card,
+  .rapport-general-document .report-row,
+  .suivi-decision-document .report-card,
+  .suivi-decision-document .report-row {
+    break-inside: avoid;
+  }
+}
